@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anupam Pandey — Graphic Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bricolage+Grotesque:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow: #FFE033;
+    --coral: #FF4D4D;
+    --teal: #00D4AA;
+    --navy: #0A0A1A;
+    --white: #FAFAFA;
+    --purple: #7B2FFF;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  .cursor {
+    width: 20px; height: 20px;
+    background: var(--yellow);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    mix-blend-mode: difference;
+    transition: transform 0.15s ease;
+  }
+  .cursor.grow { transform: scale(3); }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 4rem;
+    background: rgba(10,10,26,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.12em;
+    color: var(--yellow);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    opacity: 0.65;
+    transition: opacity 0.2s, color 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--yellow); }
+  .nav-cta {
+    background: var(--yellow) !important;
+    color: var(--navy) !important;
+    padding: 0.55rem 1.3rem;
+    border-radius: 100px;
+    opacity: 1 !important;
+    font-weight: 700 !important;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    position: relative;
+    padding: 8rem 4rem 4rem;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 15% 65%, rgba(123,47,255,0.4) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 50% at 85% 25%, rgba(0,212,170,0.28) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 50% 85%, rgba(255,77,77,0.22) 0%, transparent 70%);
+  }
+  .blob { position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.55; animation: drift 8s ease-in-out infinite alternate; }
+  .blob-1 { width: 500px; height: 500px; background: var(--purple); top: -100px; left: -150px; animation-duration: 9s; }
+  .blob-2 { width: 350px; height: 350px; background: var(--coral); bottom: -80px; right: -80px; animation-duration: 11s; animation-delay: -3s; }
+  .blob-3 { width: 280px; height: 280px; background: var(--teal); top: 30%; right: 10%; animation-duration: 7s; animation-delay: -5s; }
+  @keyframes drift {
+    from { transform: translate(0,0) scale(1); }
+    to   { transform: translate(40px,30px) scale(1.1); }
+  }
+
+  .hero-content {
+    position: relative; text-align: center;
+    max-width: 900px; z-index: 2;
+    animation: fadeUp 1s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,224,51,0.12);
+    border: 1px solid rgba(255,224,51,0.4);
+    color: var(--yellow);
+    font-size: 0.78rem; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 0.4rem 1.2rem; border-radius: 100px;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 1s 0.1s ease both;
+  }
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4.5rem, 12vw, 10rem);
+    line-height: 0.9; letter-spacing: -0.01em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 1s 0.2s ease both;
+  }
+  h1 .accent { color: var(--yellow); }
+  h1 .stroke { -webkit-text-stroke: 2px var(--white); color: transparent; }
+
+  .hero-name {
+    font-size: 1rem; font-weight: 700;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 0.5rem;
+    animation: fadeUp 1s 0.15s ease both;
+  }
+  .hero-sub {
+    font-size: 1.15rem; line-height: 1.7;
+    opacity: 0.65; max-width: 500px;
+    margin: 0 auto 2.5rem;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+  .hero-actions {
+    display: flex; gap: 1rem;
+    justify-content: center; flex-wrap: wrap;
+    animation: fadeUp 1s 0.4s ease both;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.95rem 2rem; border-radius: 100px;
+    font-weight: 700; font-size: 0.95rem;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: none;
+  }
+  .btn:hover { transform: translateY(-3px); }
+  .btn-primary { background: var(--yellow); color: var(--navy); }
+  .btn-primary:hover { box-shadow: 0 8px 40px rgba(255,224,51,0.5); }
+  .btn-outline { border: 2px solid rgba(255,255,255,0.3); color: var(--white); }
+  .btn-outline:hover { border-color: var(--white); }
+  .btn-dark { background: var(--navy); color: var(--yellow); }
+  .btn-dark:hover { box-shadow: 0 8px 40px rgba(10,10,26,0.4); }
+
+  /* TICKER */
+  .ticker-wrap { background: var(--yellow); color: var(--navy); padding: 1rem 0; overflow: hidden; white-space: nowrap; }
+  .ticker { display: inline-flex; gap: 3rem; animation: ticker 20s linear infinite; }
+  .ticker-item {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.25rem;
+    letter-spacing: 0.08em;
+    display: inline-flex; align-items: center; gap: 1.5rem;
+  }
+  .ticker-dot { width: 7px; height: 7px; background: var(--navy); border-radius: 50%; }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* SECTIONS */
+  .section { padding: 8rem 4rem; max-width: 1200px; margin: 0 auto; }
+  .section-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.8rem; }
+  .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3rem, 6vw, 5rem); line-height: 1; margin-bottom: 3.5rem; }
+
+  /* PORTFOLIO */
+  .portfolio-tabs { display: flex; gap: 0.75rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 0.5rem 1.4rem;
+    border-radius: 100px;
+    border: 2px solid rgba(255,255,255,0.15);
+    background: transparent;
+    color: var(--white);
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 0.85rem; font-weight: 600;
+    cursor: none;
+    transition: all 0.2s;
+    opacity: 0.6;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--yellow);
+    color: var(--navy);
+    border-color: var(--yellow);
+    opacity: 1;
+  }
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .portfolio-item {
+    border-radius: 16px; overflow: hidden;
+    position: relative;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: none;
+  }
+  .portfolio-item:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+  .portfolio-item svg { display: block; width: 100%; }
+  .portfolio-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,10,26,0.95) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.3s;
+    display: flex; flex-direction: column;
+    justify-content: flex-end; padding: 1.5rem;
+  }
+  .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+  .portfolio-overlay-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 0.05em; color: var(--white); margin-bottom: 0.25rem; }
+  .portfolio-overlay-tag { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--yellow); }
+
+  /* SERVICES */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 24px; overflow: hidden;
+  }
+  .feature-card {
+    background: rgba(10,10,26,0.96); padding: 2.5rem;
+    position: relative; overflow: hidden; transition: background 0.3s;
+  }
+  .feature-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--yellow), var(--coral));
+    transform: scaleX(0); transform-origin: left; transition: transform 0.4s;
+  }
+  .feature-card:hover::before { transform: scaleX(1); }
+  .feature-icon { font-size: 2.2rem; margin-bottom: 1.2rem; display: block; }
+  .feature-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.7rem; letter-spacing: 0.05em; margin-bottom: 0.6rem; }
+  .feature-desc { font-size: 0.92rem; line-height: 1.7; opacity: 0.6; }
+
+  /* STATS */
+  .stats-section { background: linear-gradient(135deg, var(--purple) 0%, #3D1299 100%); padding: 6rem 4rem; position: relative; overflow: hidden; }
+  .stats-section::before {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');
+  }
+  .stats-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 3rem; position: relative; }
+  .stat { text-align: center; }
+  .stat-number { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3.5rem, 7vw, 6rem); color: var(--yellow); line-height: 1; display: block; }
+  .stat-label { font-size: 0.85rem; opacity: 0.65; text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.4rem; }
+
+  /* CONTACT */
+  .contact-section { padding: 8rem 4rem; max-width: 1200px; margin: 0 auto; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .contact-left .section-title { margin-bottom: 1.2rem; }
+  .contact-left p { opacity: 0.6; line-height: 1.8; margin-bottom: 2rem; }
+  .contact-info { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-row {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.5rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    text-decoration: none; color: var(--white);
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .contact-row:hover { background: rgba(255,224,51,0.08); border-color: rgba(255,224,51,0.3); }
+  .contact-row-icon { font-size: 1.3rem; }
+  .contact-row-label { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.5; }
+  .contact-row-value { font-size: 0.95rem; font-weight: 600; }
+
+  /* CTA */
+  .cta-section { background: var(--yellow); padding: 7rem 4rem; text-align: center; position: relative; overflow: hidden; }
+  .cta-section::before {
+    content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(0,0,0,0.03) 20px, rgba(0,0,0,0.03) 40px);
+  }
+  .cta-inner { position: relative; max-width: 700px; margin: 0 auto; }
+  .cta-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3.5rem, 8vw, 7rem); line-height: 0.9; color: var(--navy); margin-bottom: 1.2rem; }
+  .cta-sub { opacity: 0.7; font-size: 1.1rem; line-height: 1.6; color: var(--navy); margin-bottom: 2.5rem; }
+
+  footer { border-top: 1px solid rgba(255,255,255,0.07); padding: 2.5rem 4rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; opacity: 0.45; }
+
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  input, textarea {
+    width: 100%; padding: 0.9rem 1.2rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px; color: white;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 0.95rem; outline: none;
+    transition: border-color 0.2s;
+  }
+  input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.3); }
+  input:focus, textarea:focus { border-color: rgba(255,224,51,0.4); }
+  textarea { resize: vertical; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero, .section, .contact-section { padding: 6rem 1.5rem 4rem; }
+    .stats-section, .cta-section { padding: 5rem 1.5rem; }
+    .contact-grid { grid-template-columns: 1fr; }
+    footer { padding: 2rem 1.5rem; flex-direction: column; gap: 0.75rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<nav>
+  <a href="#" class="logo">ANUPAM</a>
+  <ul class="nav-links">
+    <li><a href="#portfolio">Work</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="mailto:anupa6879@gmail.com" class="nav-cta">Hire Me</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="hero-content">
+    <div class="hero-tag">✦ Available for freelance projects</div>
+    <p class="hero-name">Anupam Pandey</p>
+    <h1>
+      GRAPHIC<br>
+      <span class="accent">DESIGNER</span><br>
+      <span class="stroke">&amp; CREATOR</span>
+    </h1>
+    <p class="hero-sub">Crafting bold visual identities, scroll-stopping posters, and social content that makes brands unforgettable.</p>
+    <div class="hero-actions">
+      <a href="#portfolio" class="btn btn-primary">View My Work →</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="ticker-item">Poster Design <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Brand Identity <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Instagram Posts <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Logo Design <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Templates <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Social Media Kits <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Poster Design <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Brand Identity <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Instagram Posts <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Logo Design <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Templates <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Social Media Kits <span class="ticker-dot"></span></span>
+  </div>
+</div>
+
+<!-- PORTFOLIO -->
+<div id="portfolio" class="section">
+  <p class="section-label reveal">Portfolio</p>
+  <h2 class="section-title reveal">Selected Work</h2>
+  <div class="portfolio-tabs reveal">
+    <button class="tab-btn active" onclick="filterPortfolio('all',this)">All</button>
+    <button class="tab-btn" onclick="filterPortfolio('poster',this)">Posters</button>
+    <button class="tab-btn" onclick="filterPortfolio('template',this)">Templates</button>
+    <button class="tab-btn" onclick="filterPortfolio('instagram',this)">Instagram</button>
+  </div>
+
+  <div class="portfolio-grid" id="portfolioGrid">
+
+    <!-- POSTER 1: Festival -->
+    <div class="portfolio-item reveal" data-cat="poster">
+      <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="pg1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FF4D4D"/>
+            <stop offset="100%" stop-color="#7B2FFF"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="500" fill="url(#pg1)"/>
+        <circle cx="200" cy="185" r="115" fill="none" stroke="#FFE033" stroke-width="2" opacity="0.5"/>
+        <circle cx="200" cy="185" r="85" fill="none" stroke="#FFE033" stroke-width="1" opacity="0.35"/>
+        <circle cx="200" cy="185" r="55" fill="rgba(255,224,51,0.12)"/>
+        <text x="200" y="200" font-family="Georgia,serif" font-size="36" fill="#FFE033" text-anchor="middle" font-weight="bold">NEON</text>
+        <line x1="60" y1="330" x2="340" y2="330" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+        <text x="200" y="360" font-family="Arial,sans-serif" font-size="12" fill="white" text-anchor="middle" letter-spacing="6">MUSIC FESTIVAL 2026</text>
+        <text x="200" y="388" font-family="Arial,sans-serif" font-size="10" fill="rgba(255,255,255,0.55)" text-anchor="middle" letter-spacing="3">APRIL 18–20 · DELHI</text>
+        <rect x="145" y="415" width="110" height="34" rx="17" fill="rgba(255,224,51,0.18)" stroke="#FFE033" stroke-width="1"/>
+        <text x="200" y="437" font-family="Arial,sans-serif" font-size="10" fill="#FFE033" text-anchor="middle" letter-spacing="2" font-weight="bold">GET TICKETS</text>
+      </svg>
+      <div class="portfolio-overlay">
+        <div class="portfolio-overlay-title">Neon Festival Poster</div>
+        <div class="portfolio-overlay-tag">Poster Design</div>
+      </div>
+    </div>
+
+    <!-- TEMPLATE 1: Business Proposal -->
+    <div class="portfolio-item reveal" data-cat="template">
+      <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="500" fill="#0D0D1A"/>
+        <rect x="0" y="0" width="400" height="5" fill="#FFE033"/>
+        <text x="32" y="68" font-family="Arial,sans-serif" font-size="9" fill="#FFE033" letter-spacing="4" opacity="0.8">BUSINESS PROPOSAL</text>
+        <text x="32" y="115" font-family="Georgia,serif" font-size="34" fill="white" font-weight="bold">Your Brand</text>
+        <text x="32" y="150" font-family="Georgia,serif" font-size="34" fill="#FFE033" font-weight="bold">2026 Plan</text>
+        <rect x="32" y="168" width="55" height="3" fill="#00D4AA"/>
+        <rect x="32" y="205" width="336" height="1" fill="rgba(255,255,255,0.07)"/>
+        <rect x="32" y="220" width="200" height="7" rx="3" fill="rgba(255,255,255,0.1)"/>
+        <rect x="32" y="236" width="280" height="7" rx="3" fill="rgba(255,255,255,0.07)"/>
+        <rect x="32" y="252" width="240" height="7" rx="3" fill="rgba(255,255,255,0.07)"/>
+        <rect x="32" y="280" width="336" height="1" fill="rgba(255,255,255,0.05)"/>
+        <rect x="32" y="300" width="94" height="78" rx="8" fill="rgba(123,47,255,0.18)" stroke="rgba(123,47,255,0.4)" stroke-width="1"/>
+        <text x="79" y="333" font-family="Arial,sans-serif" font-size="20" fill="#7B2FFF" text-anchor="middle" font-weight="bold">01</text>
+        <text x="79" y="353" font-family="Arial,sans-serif" font-size="9" fill="rgba(255,255,255,0.45)" text-anchor="middle">Strategy</text>
+        <rect x="153" y="300" width="94" height="78" rx="8" fill="rgba(0,212,170,0.14)" stroke="rgba(0,212,170,0.4)" stroke-width="1"/>
+        <text x="200" y="333" font-family="Arial,sans-serif" font-size="20" fill="#00D4AA" text-anchor="middle" font-weight="bold">02</text>
+        <text x="200" y="353" font-family="Arial,sans-serif" font-size="9" fill="rgba(255,255,255,0.45)" text-anchor="middle">Design</text>
+        <rect x="274" y="300" width="94" height="78" rx="8" fill="rgba(255,77,77,0.14)" stroke="rgba(255,77,77,0.4)" stroke-width="1"/>
+        <text x="321" y="333" font-family="Arial,sans-serif" font-size="20" fill="#FF4D4D" text-anchor="middle" font-weight="bold">03</text>
+        <text x="321" y="353" font-family="Arial,sans-serif" font-size="9" fill="rgba(255,255,255,0.45)" text-anchor="middle">Launch</text>
+        <rect x="32" y="410" width="100" height="30" rx="15" fill="#FFE033"/>
+        <text x="82" y="430" font-family="Arial,sans-serif" font-size="9" fill="#0D0D1A" text-anchor="middle" font-weight="bold" letter-spacing="1">LEARN MORE</text>
+        <text x="368" y="480" font-family="Arial,sans-serif" font-size="8" fill="rgba(255,255,255,0.18)" text-anchor="end">ANUPAM PANDEY</text>
+      </svg>
+      <div class="portfolio-overlay">
+        <div class="portfolio-overlay-title">Business Proposal Template</div>
+        <div class="portfolio-overlay-tag">Template</div>
+      </div>
+    </div>
+
+    <!-- INSTAGRAM 1: Quote -->
+    <div class="portfolio-item reveal" data-cat="instagram">
+      <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ig1" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#00D4AA"/>
+            <stop offset="100%" stop-color="#7B2FFF"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="400" fill="url(#ig1)"/>
+        <circle cx="340" cy="60" r="80" fill="rgba(255,255,255,0.07)"/>
+        <circle cx="60" cy="340" r="100" fill="rgba(255,255,255,0.05)"/>
+        <rect x="30" y="30" width="340" height="340" rx="16" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+        <text x="200" y="150" font-family="Georgia,serif" font-size="50" fill="white" text-anchor="middle" opacity="0.12">"</text>
+        <text x="200" y="182" font-family="Georgia,serif" font-size="17" fill="white" text-anchor="middle" font-style="italic">Design is not just</text>
+        <text x="200" y="207" font-family="Georgia,serif" font-size="17" fill="white" text-anchor="middle" font-style="italic">what it looks like.</text>
+        <text x="200" y="232" font-family="Georgia,serif" font-size="17" fill="white" text-anchor="middle" font-style="italic">It's how it <tspan fill="#FFE033" font-weight="bold">works.</tspan></text>
+        <line x1="165" y1="256" x2="235" y2="256" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+        <text x="200" y="276" font-family="Arial,sans-serif" font-size="9" fill="rgba(255,255,255,0.65)" text-anchor="middle" letter-spacing="3">ANUPAM PANDEY</text>
+        <text x="200" y="348" font-family="Arial,sans-serif" font-size="9" fill="rgba(255,255,255,0.4)" text-anchor="middle" letter-spacing="2">#GraphicDesign #Branding #Creative</text>
+      </svg>
+      <div class="portfolio-overlay">
+        <div class="portfolio-overlay-title">Quote Post</div>
+        <div class="portfolio-overlay-tag">Instagram</div>
+      </div>
+    </div>
+
+    <!-- POSTER 2: Bold Studio -->
+    <div class="portfolio-item reveal" data-cat="poster">
+      <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="500" fill="#FFE033"/>
+        <polygon points="0,0 220,0 0,220" fill="rgba(0,0,0,0.055)"/>
+        <polygon points="400,500 180,500 400,280" fill="rgba(0,0,0,0.055)"/>
+        <rect x="30" y="30" width="340" height="440" rx="4" fill="none" stroke="rgba(0,0,0,0.1)" stroke-width="2"/>
+        <text x="200" y="195" font-family="Impact,sans-serif" font-size="88" fill="#0A0A1A" text-anchor="middle" letter-spacing="-2">BOLD</text>
+        <text x="200" y="262" font-family="Impact,sans-serif" font-size="46" fill="#FF4D4D" text-anchor="middle" letter-spacing="8">DESIGN</text>
+        <text x="200" y="302" font-family="Impact,sans-serif" font-size="46" fill="#0A0A1A" text-anchor="middle" letter-spacing="8">STUDIO</text>
+        <line x1="60" y1="336" x2="340" y2="336" stroke="#0A0A1A" stroke-width="2"/>
+        <text x="200" y="368" font-family="Arial,sans-serif" font-size="10" fill="#0A0A1A" text-anchor="middle" letter-spacing="4" opacity="0.65">CREATIVE · MINIMAL · POWERFUL</text>
+        <rect x="30" y="400" width="340" height="58" fill="#0A0A1A"/>
+        <text x="200" y="435" font-family="Arial,sans-serif" font-size="10" fill="#FFE033" text-anchor="middle" letter-spacing="3">ANUPAM PANDEY · GRAPHIC DESIGNER</text>
+      </svg>
+      <div class="portfolio-overlay">
+        <div class="portfolio-overlay-title">Bold Studio Poster</div>
+        <div class="portfolio-overlay-tag">Poster Design</div>
+      </div>
+    </div>
+
+    <!-- INSTAGRAM 2: Launch -->
+    <div class="portfolio-item reveal" data-cat="instagram">
+      <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="400" fill="#0A0A1A"/>
+        <circle cx="200" cy="168" r="100" fill="none" stroke="#FF4D4D" stroke-width="2" opacity="0.8"/>
+        <circle cx="200" cy="168" r="74" fill="none" stroke="#FF4D4D" stroke-width="1" opacity="0.4"/>
+        <polygon points="200,112 232,162 168,162" fill="#FF4D4D" opacity="0.9"/>
+        <rect x="186" y="166" width="28" height="28" fill="#FF4D4D" opacity="0.9"/>
+        <text x="200" y="298" font-family="Arial Black,sans-serif" font-size="22" fill="white" text-anchor="middle" letter-spacing="2" font-weight="900">NEW PROJECT</text>
+        <text x="200" y="326" font-family="Arial,sans-serif" font-size="10" fill="rgba(255,255,255,0.45)" text-anchor="middle" letter-spacing="3">DROPPING SOON ✦</text>
+        <rect x="150" y="348" width="100" height="28" rx="14" fill="#FF4D4D"/>
+        <text x="200" y="367" font-family="Arial,sans-serif" font-size="9" fill="white" text-anchor="middle" letter-spacing="2" font-weight="bold">FOLLOW NOW</text>
+      </svg>
+      <div class="portfolio-overlay">
+        <div class="portfolio-overlay-title">Launch Announcement</div>
+        <div class="portfolio-overlay-tag">Instagram</div>
+      </div>
+    </div>
+
+    <!-- TEMPLATE 2: Invoice -->
+    <div class="portfolio-item reveal" data-cat="template">
+      <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="tg2" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#0A0A1A"/>
+            <stop offset="100%" stop-color="#12123A"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="500" fill="url(#tg2)"/>
+        <rect x="0" y="0" width="5" height="500" fill="#00D4AA"/>
+        <rect x="0" y="0" width="400" height="88" fill="rgba(0,212,170,0.07)"/>
+        <text x="30" y="44" font-family="Arial Black,sans-serif" font-size="22" fill="white" font-weight="900">INVOICE</text>
+        <text x="30" y="66" font-family="Arial,sans-serif" font-size="9" fill="#00D4AA" letter-spacing="3">#INV-2026-001</text>
+        <text x="370" y="44" font-family="Arial,sans-serif" font-size="9" fill="rgba(255,255,255,0.45)" text-anchor="end">Anupam Pandey</text>
+        <text x="370" y="60" font-family="Arial,sans-serif" font-size="8" fill="rgba(255,255,255,0.3)" text-anchor="end">Graphic Designer</text>
+        <rect x="22" y="104" width="356" height="26" rx="4" fill="rgba(255,255,255,0.05)"/>
+        <text x="34" y="121" font-family="Arial,sans-serif" font-size="8" fill="rgba(255,255,255,0.45)" letter-spacing="2">SERVICE</text>
+        <text x="366" y="121" font-family="Arial,sans-serif" font-size="8" fill="rgba(255,255,255,0.45)" letter-spacing="2" text-anchor="end">AMOUNT</text>
+        <line x1="22" y1="148" x2="378" y2="148" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+        <text x="34" y="144" font-family="Arial,sans-serif" font-size="9.5" fill="rgba(255,255,255,0.8)">Logo Design</text>
+        <text x="366" y="144" font-family="Arial,sans-serif" font-size="9.5" fill="white" text-anchor="end">&#8377;8,000</text>
+        <line x1="22" y1="174" x2="378" y2="174" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+        <text x="34" y="170" font-family="Arial,sans-serif" font-size="9.5" fill="rgba(255,255,255,0.8)">Social Media Kit</text>
+        <text x="366" y="170" font-family="Arial,sans-serif" font-size="9.5" fill="white" text-anchor="end">&#8377;5,500</text>
+        <line x1="22" y1="200" x2="378" y2="200" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+        <text x="34" y="196" font-family="Arial,sans-serif" font-size="9.5" fill="rgba(255,255,255,0.8)">Poster Set (&#xd7;5)</text>
+        <text x="366" y="196" font-family="Arial,sans-serif" font-size="9.5" fill="white" text-anchor="end">&#8377;4,000</text>
+        <rect x="22" y="216" width="356" height="42" rx="8" fill="rgba(0,212,170,0.1)" stroke="rgba(0,212,170,0.24)" stroke-width="1"/>
+        <text x="34" y="242" font-family="Arial Black,sans-serif" font-size="11" fill="#00D4AA" font-weight="900">TOTAL</text>
+        <text x="366" y="242" font-family="Arial Black,sans-serif" font-size="15" fill="#00D4AA" text-anchor="end" font-weight="900">&#8377;17,500</text>
+        <text x="200" y="418" font-family="Arial,sans-serif" font-size="8.5" fill="rgba(255,255,255,0.28)" text-anchor="middle">anupa6879@gmail.com · +91 91516 32119</text>
+        <text x="200" y="438" font-family="Arial,sans-serif" font-size="8" fill="rgba(255,255,255,0.18)" text-anchor="middle">Thank you for your business!</text>
+      </svg>
+      <div class="portfolio-overlay">
+        <div class="portfolio-overlay-title">Invoice Template</div>
+        <div class="portfolio-overlay-tag">Template</div>
+      </div>
+    </div>
+
+    <!-- POSTER 3: Space -->
+    <div class="portfolio-item reveal" data-cat="poster">
+      <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="pg3" cx="50%" cy="42%" r="60%">
+            <stop offset="0%" stop-color="#1A0A2E"/>
+            <stop offset="100%" stop-color="#0A0A1A"/>
+          </radialGradient>
+        </defs>
+        <rect width="400" height="500" fill="url(#pg3)"/>
+        <circle cx="52" cy="50" r="1.5" fill="white" opacity="0.55"/>
+        <circle cx="122" cy="28" r="1" fill="white" opacity="0.4"/>
+        <circle cx="302" cy="82" r="2" fill="white" opacity="0.45"/>
+        <circle cx="372" cy="42" r="1" fill="white" opacity="0.3"/>
+        <circle cx="82" cy="148" r="1.5" fill="white" opacity="0.35"/>
+        <circle cx="355" cy="195" r="1" fill="white" opacity="0.45"/>
+        <circle cx="28" cy="320" r="1" fill="white" opacity="0.3"/>
+        <circle cx="380" cy="400" r="1.5" fill="white" opacity="0.4"/>
+        <circle cx="200" cy="200" r="90" fill="#7B2FFF" opacity="0.65"/>
+        <ellipse cx="200" cy="200" rx="138" ry="23" fill="none" stroke="#00D4AA" stroke-width="2" opacity="0.8"/>
+        <ellipse cx="200" cy="200" rx="118" ry="16" fill="none" stroke="rgba(0,212,170,0.28)" stroke-width="1"/>
+        <ellipse cx="175" cy="175" rx="28" ry="18" fill="rgba(255,255,255,0.09)"/>
+        <text x="200" y="346" font-family="Impact,sans-serif" font-size="42" fill="white" text-anchor="middle" letter-spacing="4">EXPLORE</text>
+        <text x="200" y="384" font-family="Arial,sans-serif" font-size="10" fill="rgba(255,255,255,0.5)" text-anchor="middle" letter-spacing="6">THE UNIVERSE OF DESIGN</text>
+        <line x1="80" y1="408" x2="320" y2="408" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+        <text x="200" y="436" font-family="Arial,sans-serif" font-size="8" fill="rgba(255,255,255,0.28)" text-anchor="middle" letter-spacing="3">ANUPAM PANDEY DESIGN CO.</text>
+      </svg>
+      <div class="portfolio-overlay">
+        <div class="portfolio-overlay-title">Space Explorer Poster</div>
+        <div class="portfolio-overlay-tag">Poster Design</div>
+      </div>
+    </div>
+
+    <!-- INSTAGRAM 3: Hire Me -->
+    <div class="portfolio-item reveal" data-cat="instagram">
+      <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="400" fill="#FFE033"/>
+        <rect x="0" y="0" width="400" height="8" fill="#0A0A1A"/>
+        <rect x="0" y="392" width="400" height="8" fill="#0A0A1A"/>
+        <rect x="100" y="48" width="200" height="200" rx="100" fill="#0A0A1A"/>
+        <text x="200" y="178" font-family="Arial,sans-serif" font-size="68" text-anchor="middle">🎨</text>
+        <text x="200" y="298" font-family="Impact,sans-serif" font-size="28" fill="#0A0A1A" text-anchor="middle" letter-spacing="2">HIRE A DESIGNER</text>
+        <text x="200" y="324" font-family="Arial,sans-serif" font-size="12" fill="rgba(0,0,0,0.55)" text-anchor="middle">who gets your vision.</text>
+        <rect x="140" y="348" width="120" height="28" rx="14" fill="#0A0A1A"/>
+        <text x="200" y="367" font-family="Arial,sans-serif" font-size="9" fill="#FFE033" text-anchor="middle" letter-spacing="1" font-weight="bold">@anupam.design</text>
+      </svg>
+      <div class="portfolio-overlay">
+        <div class="portfolio-overlay-title">Hire Me Post</div>
+        <div class="portfolio-overlay-tag">Instagram</div>
+      </div>
+    </div>
+
+    <!-- TEMPLATE 3: Resume / CV -->
+    <div class="portfolio-item reveal" data-cat="template">
+      <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="500" fill="#FAFAFA"/>
+        <rect x="0" y="0" width="400" height="118" fill="#0A0A1A"/>
+        <rect x="0" y="114" width="400" height="4" fill="#FFE033"/>
+        <text x="30" y="52" font-family="Arial Black,sans-serif" font-size="22" fill="white" font-weight="900">ANUPAM</text>
+        <text x="30" y="76" font-family="Arial Black,sans-serif" font-size="22" fill="#FFE033" font-weight="900">PANDEY</text>
+        <text x="30" y="100" font-family="Arial,sans-serif" font-size="9" fill="rgba(255,255,255,0.45)" letter-spacing="3">GRAPHIC DESIGNER</text>
+        <circle cx="346" cy="58" r="38" fill="rgba(255,255,255,0.07)" stroke="#FFE033" stroke-width="1.5"/>
+        <text x="346" y="68" font-family="Arial,sans-serif" font-size="22" fill="rgba(255,255,255,0.45)" text-anchor="middle">AP</text>
+        <text x="30" y="162" font-family="Arial Black,sans-serif" font-size="11" fill="#0A0A1A" letter-spacing="2">ABOUT ME</text>
+        <rect x="30" y="168" width="38" height="2.5" fill="#FFE033"/>
+        <rect x="30" y="182" width="275" height="7" rx="3" fill="rgba(0,0,0,0.07)"/>
+        <rect x="30" y="196" width="235" height="7" rx="3" fill="rgba(0,0,0,0.055)"/>
+        <rect x="30" y="210" width="255" height="7" rx="3" fill="rgba(0,0,0,0.055)"/>
+        <text x="30" y="256" font-family="Arial Black,sans-serif" font-size="11" fill="#0A0A1A" letter-spacing="2">SKILLS</text>
+        <rect x="30" y="262" width="38" height="2.5" fill="#FF4D4D"/>
+        <rect x="30" y="278" width="138" height="17" rx="8.5" fill="#0A0A1A"/>
+        <text x="99" y="290" font-family="Arial,sans-serif" font-size="8" fill="#FFE033" text-anchor="middle" letter-spacing="1">ADOBE SUITE</text>
+        <rect x="178" y="278" width="96" height="17" rx="8.5" fill="rgba(0,0,0,0.07)"/>
+        <text x="226" y="290" font-family="Arial,sans-serif" font-size="8" fill="#0A0A1A" text-anchor="middle" letter-spacing="1">FIGMA</text>
+        <rect x="30" y="302" width="118" height="17" rx="8.5" fill="rgba(123,47,255,0.09)" stroke="rgba(123,47,255,0.38)" stroke-width="1"/>
+        <text x="89" y="314" font-family="Arial,sans-serif" font-size="8" fill="#7B2FFF" text-anchor="middle" letter-spacing="1">TYPOGRAPHY</text>
+        <rect x="158" y="302" width="108" height="17" rx="8.5" fill="rgba(0,212,170,0.09)" stroke="rgba(0,212,170,0.38)" stroke-width="1"/>
+        <text x="212" y="314" font-family="Arial,sans-serif" font-size="8" fill="#00D4AA" text-anchor="middle" letter-spacing="1">BRAND DESIGN</text>
+        <text x="30" y="362" font-family="Arial Black,sans-serif" font-size="11" fill="#0A0A1A" letter-spacing="2">CONTACT</text>
+        <rect x="30" y="368" width="38" height="2.5" fill="#00D4AA"/>
+        <text x="30" y="392" font-family="Arial,sans-serif" font-size="9.5" fill="rgba(0,0,0,0.55)">&#128231; anupa6879@gmail.com</text>
+        <text x="30" y="412" font-family="Arial,sans-serif" font-size="9.5" fill="rgba(0,0,0,0.55)">&#128222; +91 91516 32119</text>
+        <rect x="0" y="468" width="400" height="32" fill="#0A0A1A"/>
+        <text x="200" y="489" font-family="Arial,sans-serif" font-size="7.5" fill="rgba(255,255,255,0.28)" text-anchor="middle" letter-spacing="2">ANUPAM PANDEY · GRAPHIC DESIGNER</text>
+      </svg>
+      <div class="portfolio-overlay">
+        <div class="portfolio-overlay-title">Resume / CV Template</div>
+        <div class="portfolio-overlay-tag">Template</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SERVICES -->
+<div id="services" class="section" style="padding-top:0">
+  <p class="section-label reveal">What I offer</p>
+  <h2 class="section-title reveal">Services</h2>
+  <div class="features-grid">
+    <div class="feature-card reveal">
+      <span class="feature-icon">🎨</span>
+      <div class="feature-title">Brand Identity</div>
+      <p class="feature-desc">Logo design, color systems, typography — everything that makes your brand instantly recognisable.</p>
+    </div>
+    <div class="feature-card reveal">
+      <span class="feature-icon">🖼️</span>
+      <div class="feature-title">Poster & Print</div>
+      <p class="feature-desc">Event posters, flyers, banners — bold print designs that command attention on any surface.</p>
+    </div>
+    <div class="feature-card reveal">
+      <span class="feature-icon">📱</span>
+      <div class="feature-title">Social Media</div>
+      <p class="feature-desc">Instagram posts, stories, reels covers — cohesive social kits that grow your online presence.</p>
+    </div>
+    <div class="feature-card reveal">
+      <span class="feature-icon">📄</span>
+      <div class="feature-title">Templates</div>
+      <p class="feature-desc">Pitch decks, invoices, resumes, proposals — beautifully designed templates you can use forever.</p>
+    </div>
+    <div class="feature-card reveal">
+      <span class="feature-icon">✏️</span>
+      <div class="feature-title">Typography Art</div>
+      <p class="feature-desc">Custom lettering, typographic compositions, and font pairings that elevate every design.</p>
+    </div>
+    <div class="feature-card reveal">
+      <span class="feature-icon">⚡</span>
+      <div class="feature-title">Fast Turnaround</div>
+      <p class="feature-desc">Most projects delivered in 48–72 hours. Urgent? Let me know and we'll make it happen.</p>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-section">
+  <div class="stats-inner">
+    <div class="stat reveal"><span class="stat-number">150+</span><div class="stat-label">Projects Done</div></div>
+    <div class="stat reveal"><span class="stat-number">80+</span><div class="stat-label">Happy Clients</div></div>
+    <div class="stat reveal"><span class="stat-number">5★</span><div class="stat-label">Avg Rating</div></div>
+    <div class="stat reveal"><span class="stat-number">48h</span><div class="stat-label">Avg Delivery</div></div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div id="contact" class="contact-section">
+  <div class="contact-grid">
+    <div class="contact-left">
+      <p class="section-label reveal">Get in touch</p>
+      <h2 class="section-title reveal">Let's create<br>something <span style="color:var(--yellow)">great</span></h2>
+      <p class="reveal">Have a project in mind? I'd love to hear about it. Reach out and let's make something bold together.</p>
+      <div class="contact-info" style="margin-top:2rem">
+        <a href="mailto:anupa6879@gmail.com" class="contact-row reveal">
+          <span class="contact-row-icon">✉️</span>
+          <div>
+            <div class="contact-row-label">Email</div>
+            <div class="contact-row-value">anupa6879@gmail.com</div>
+          </div>
+        </a>
+        <a href="tel:+919151632119" class="contact-row reveal">
+          <span class="contact-row-icon">📞</span>
+          <div>
+            <div class="contact-row-label">Phone</div>
+            <div class="contact-row-value">+91 91516 32119</div>
+          </div>
+        </a>
+        <div class="contact-row reveal">
+          <span class="contact-row-icon">👤</span>
+          <div>
+            <div class="contact-row-label">Designer</div>
+            <div class="contact-row-value">Anupam Pandey</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-right reveal" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:24px;padding:2.5rem;display:flex;flex-direction:column;gap:1rem;">
+      <p style="font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--teal);">Send a Message</p>
+      <input type="text" placeholder="Your Name"/>
+      <input type="email" placeholder="Your Email"/>
+      <textarea placeholder="Tell me about your project..." rows="4"></textarea>
+      <a href="mailto:anupa6879@gmail.com" class="btn btn-primary" style="justify-content:center;margin-top:0.25rem;">Send Message →</a>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2 class="cta-title reveal">READY TO<br>STAND OUT?</h2>
+    <p class="cta-sub reveal">Great design is an investment, not a cost. Let's build something worth remembering.</p>
+    <div class="hero-actions reveal">
+      <a href="mailto:anupa6879@gmail.com" class="btn btn-dark">Email Anupam →</a>
+      <a href="tel:+919151632119" class="btn btn-outline" style="border-color:rgba(0,0,0,0.25);color:#0A0A1A;">Call Now</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Anupam Pandey. All rights reserved.</span>
+  <span>anupa6879@gmail.com · +91 91516 32119</span>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX - 10 + 'px';
+    cursor.style.top  = e.clientY - 10 + 'px';
+  });
+  document.querySelectorAll('a, button, input, textarea').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('grow'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('grow'));
+  });
+
+  function filterPortfolio(cat, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.portfolio-item[data-cat]').forEach(item => {
+      item.style.display = (cat === 'all' || item.dataset.cat === cat) ? 'block' : 'none';
+    });
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 70);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
